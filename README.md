@@ -8,23 +8,23 @@ The system provides separate functionalities for Admin and Job Seekers, allowing
 
 Admin Module
 
-- Admin login and authentication.
-- Add, update and delete companies.
-- Create and manage job postings.
-- View job applications.
-- Manage applicant details.
-- Update application statuses.
-- Schedule interviews and maintain recruiter notes.
+* Admin login and authentication.
+* Add, update and delete companies.
+* Create and manage job postings.
+* View job applications.
+* Manage applicant details.
+* Update application statuses.
+* Schedule interviews and maintain recruiter notes.
 
 Job Seeker Module
 
-- User registration and login.
-- Browse available job opportunities.
-- Search and view job details.
-- Apply for available jobs.
-- View submitted applications.
-- Track application status.
-- View interview information.
+* User registration and login.
+* Browse available job opportunities.
+* Search and view job details.
+* Apply for available jobs.
+* View submitted applications.
+* Track application status.
+* View interview information.
 
 🛠️ Technologies Used
 
@@ -43,11 +43,11 @@ Libraries| Lombok
 
 The application follows a layered architecture.
 
-- Controller Layer: Handles HTTP requests and responses.
-- Service Layer: Contains application business logic.
-- DAO Layer: Handles database operations.
-- Entity Layer: Represents database entities using JPA.
-- View Layer: JSP pages display application data.
+* Controller Layer: Handles HTTP requests and responses.
+* Service Layer: Contains application business logic.
+* DAO Layer: Handles database operations.
+* Entity Layer: Represents database entities using JPA.
+* View Layer: JSP pages display application data.
 
 Architecture Flow
 
@@ -69,11 +69,11 @@ Note: The actual "persistence.xml" file is excluded from this public repository 
 
 Prerequisites
 
-- JDK 17
-- Apache Maven
-- PostgreSQL
-- Apache Tomcat 10.1 or later
-- Eclipse IDE (recommended)
+* JDK 17
+* Apache Maven
+* PostgreSQL
+* Apache Tomcat 10.1 or later
+* Eclipse IDE (recommended)
 
 Steps
 
@@ -114,10 +114,10 @@ Start the Tomcat server and access the application through your browser.
 
 📌 Application Statuses
 
-- Applied
-- Interview
-- Selected
-- Rejected
+* Applied
+* Interview
+* Selected
+* Rejected
 
 🔐 Security Note
 
@@ -134,3 +134,38 @@ GitHub: https://github.com/manju1813
 📂 Repository
 
 https://github.com/manju1813/job-application-tracking-system
+
+
+
+\## 📸 Application Screenshots
+
+
+
+\### Login Page
+
+!\[Login Page](screenshots/login.png)
+
+
+
+\### Registration Page
+
+!\[Registration Page](screenshots/register.png)
+
+
+
+\### User Dashboard
+
+!\[User Dashboard](screenshots/dashboard.png)
+
+
+
+\### Job Listings
+
+!\[Job Listings](screenshots/job-list.png)
+
+
+
+\### Admin Dashboard
+
+!\[Admin Dashboard](screenshots/admin-dashboard.png)
+
