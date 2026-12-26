@@ -1,63 +1,136 @@
-# Job Application Tracking System
+Job Application Tracking System
 
-Stack:
-- Java 17
-- Spring MVC 6
-- Hibernate ORM 6
-- JPA / JPQL
-- JSP without JSTL
-- Lombok
+A Java-based web application developed using Spring MVC, Hibernate, JSP and PostgreSQL to simplify job recruitment and application management.
+
+The system provides separate functionalities for Admin and Job Seekers, allowing administrators to manage companies, job postings and applications while job seekers can explore available jobs and track their application progress.
+
+🚀 Features
+
+Admin Module
+
+- Admin login and authentication.
+- Add, update and delete companies.
+- Create and manage job postings.
+- View job applications.
+- Manage applicant details.
+- Update application statuses.
+- Schedule interviews and maintain recruiter notes.
+
+Job Seeker Module
+
+- User registration and login.
+- Browse available job opportunities.
+- Search and view job details.
+- Apply for available jobs.
+- View submitted applications.
+- Track application status.
+- View interview information.
+
+🛠️ Technologies Used
+
+Category| Technologies
+Programming Language| Java 17
+Backend| Spring MVC 6
+ORM| Hibernate 6
+Persistence| JPA, JPQL
+Frontend| JSP, HTML, CSS, JavaScript
+Database| PostgreSQL
+Build Tool| Maven
+Server| Apache Tomcat 10.1+
+Libraries| Lombok
+
+🏗️ Project Architecture
+
+The application follows a layered architecture.
+
+- Controller Layer: Handles HTTP requests and responses.
+- Service Layer: Contains application business logic.
+- DAO Layer: Handles database operations.
+- Entity Layer: Represents database entities using JPA.
+- View Layer: JSP pages display application data.
+
+Architecture Flow
+
+Controller → Service → DAO → PostgreSQL
+
+🗄️ Database Configuration
+
+1. Install PostgreSQL.
+2. Create a database for the application.
+3. Configure the database connection in:
+
+"src/main/resources/META-INF/persistence.xml"
+
+4. Configure your PostgreSQL username and password locally.
+
+Note: The actual "persistence.xml" file is excluded from this public repository to prevent database credentials from being exposed. You must create your own local configuration before running the application.
+
+⚙️ Installation and Setup
+
+Prerequisites
+
+- JDK 17
+- Apache Maven
 - PostgreSQL
-- HttpSession
-- Tomcat 10.1+
+- Apache Tomcat 10.1 or later
+- Eclipse IDE (recommended)
 
-## Important
-This project intentionally uses JPQL through JPA EntityManager.
-There are no Hibernate HQL queries.
+Steps
 
-## Database
-Create:
+1. Clone the repository
 
-CREATE DATABASE job_tracker;
+git clone https://github.com/manju1813/job-application-tracking-system.git
 
-Then update username/password in:
-src/main/resources/META-INF/persistence.xml
+2. Navigate to the project directory
 
-## Roles
-- JOB_SEEKER: register through the registration page
-- ADMIN: create an admin row manually in PostgreSQL
+cd job-application-tracking-system
 
-Example admin SQL:
+3. Configure PostgreSQL
 
-INSERT INTO users(name, email, password, role)
-VALUES ('Admin', 'admin@gmail.com', 'admin123', 'ADMIN');
+Create your database and configure the connection in your local "persistence.xml".
 
-## Main workflow
-1. Admin logs in.
+4. Build the project
+
+mvn clean package
+
+5. Deploy the application
+
+Deploy the generated WAR file from the "target" directory to Apache Tomcat 10.1 or later.
+
+Start the Tomcat server and access the application through your browser.
+
+🔄 Application Workflow
+
+1. Admin logs into the application.
 2. Admin adds companies.
-3. Admin adds jobs.
-4. Job seeker registers and logs in.
-5. Job seeker searches jobs.
-6. Job seeker views job details and applies.
-7. Application initially becomes APPLIED.
-8. Admin views applications for a job.
-9. Admin changes status to INTERVIEW, SELECTED, or REJECTED.
-10. Job seeker sees the updated status and interview information in My Applications.
+3. Admin creates job postings.
+4. Job seekers register and log in.
+5. Job seekers browse and search available jobs.
+6. Job seekers apply for jobs.
+7. Applications receive an initial Applied status.
+8. Admin reviews submitted applications.
+9. Admin updates application statuses to Interview, Selected or Rejected.
+10. Job seekers track their application progress.
 
-## JSP
-No JSTL tags are used.
-Dynamic lists are rendered using JSP scriptlets and expressions.
+📌 Application Statuses
 
-## JPQL examples
-SELECT j FROM Job j ...
-SELECT a FROM JobApplication a ...
-SELECT COUNT(a) FROM JobApplication a ...
+- Applied
+- Interview
+- Selected
+- Rejected
 
-These queries use entity names and Java field names, not table/column names.
+🔐 Security Note
 
+Database credentials and personal configuration files should never be committed to a public repository.
 
-## Transaction approach
-This version does NOT use `@Transactional`, `@EnableTransactionManagement`, `JpaTransactionManager`, or interceptor logic.
-The `EntityManager` is configured as a Spring bean in `AppConfig`. Every DAO method explicitly calls `getTransaction().begin()`, performs its database work, calls `commit()`, and rolls back when an exception occurs.
+Use your own local database credentials when configuring the application.
 
-The EntityManager bean is request-scoped so a single EntityManager is not shared between different web requests.
+👨‍💻 Developer
+
+Manjunatha K S
+
+GitHub: https://github.com/manju1813
+
+📂 Repository
+
+https://github.com/manju1813/job-application-tracking-system
