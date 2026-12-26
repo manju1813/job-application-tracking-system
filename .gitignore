@@ -1,0 +1,21 @@
+# Maven build files
+target/
+
+# Eclipse files
+.settings/
+.classpath
+.project
+.factorypath
+
+# IDE files
+.idea/
+*.iml
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+src/main/resources/META-INF/persistence.xml
